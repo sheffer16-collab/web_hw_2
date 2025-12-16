@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>תרגול 5 - Flexbox</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; border: 1px solid red; }
+        html, body { height: 100%; display: flex; } /* הופך את כל העמוד לפלקס */
+
+        .col-1 { width: 8.33%; height: 100%; }
+        .col-11 { 
+            width: 91.67%; 
+            height: 100%;
+            display: flex;
+            flex-wrap: wrap; /* קריטי - מאפשר לקוביות לרדת שורה */
+            align-content: flex-start; /* מצמיד את השורות להתחלה */
+        }
+
+        /* מחלקות הגודל */
+        .col-3 { width: 25%; }
+        .col-4 { width: 33.33%; }
+        .col-8 { width: 66.66%; }
+        .col-12 { width: 100%; }
+
+        /* גבהים */
+        .smallbox { height: 25%; }
+        .midleft { height: 40%; display: flex; flex-direction: column;}
+        .smallboxmidleft { height: 50%; width: 100%; }
+        .boxmidright { height: 40%; }
+        .lastleftbox { height: 35%; }
+        .lastrightbox { height: 35%; }
+
+    </style>
+</head>
+<body>
+    <div class="col-1 leftside"></div>
+    <div class="col-11 rightside">
+        <div class="col-3 smallbox"></div>
+        <div class="col-3 smallbox"></div>
+        <div class="col-3 smallbox"></div>
+        <div class="col-3 smallbox"></div>
+        
+        <div class="col-4 midleft">
+            <div class="col-12 smallboxmidleft"></div>
+            <div class="col-12 smallboxmidleft"></div>
+        </div>
+        <div class="col-8 boxmidright"></div>
+        
+        <div class="col-8 lastleftbox"></div>
+        <div class="col-4 lastrightbox"></div>
+    </div>
+</body>
+</html>

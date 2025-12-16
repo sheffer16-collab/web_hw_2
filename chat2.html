@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>תרגול 5 - Flexbox</title>
+    <style>
+        /* איפוס מלא */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        /* הגדרת גובה לכל המסך ותצוגת פלקס ראשית */
+        html, body { height: 100%; width: 100%; }
+        body { display: flex; }
+
+        /* --- עמודות ראשיות --- */
+        
+        /* צד שמאל - רוחב 1/12 */
+        .col-1 { 
+            width: 8.33%; 
+            height: 100%; 
+            border: 1px solid red; 
+        }
+        
+        /* צד ימין - רוחב 11/12 */
+        .col-11 { 
+            width: 91.67%; 
+            height: 100%;
+            display: flex;       /* הופך למיכל פלקס */
+            flex-wrap: wrap;     /* מאפשר לאלמנטים לרדת שורה */
+            align-content: flex-start; /* מצמיד את השורות להתחלה */
+            border: none;        /* ללא גבול כדי למנוע כפילות */
+        }
+
+        /* --- מחלקות רוחב (כמו בתרגיל המקורי) --- */
+        .col-3 { width: 25%; }
+        .col-4 { width: 33.3333%; }
+        .col-8 { width: 66.6667%; }
+        .col-12 { width: 100%; }
+
+        /* --- עיצוב הקוביות (גבולות) --- */
+        /* שים לב: אנחנו נותנים גבול רק לקוביות הסופיות ולא למיכלים שעוטפים אותן */
+        .smallbox, .boxmidright, .lastleftbox, .lastrightbox, .smallboxmidleft {
+            border: 1px solid red;
+        }
+
+        /* --- גבהים לפי הדרישה --- */
+        
+        /* שורה 1: גובה 25% */
+        .smallbox { height: 25%; }
+
+        /* שורה 2: גובה 40% */
+        /* התיקון החשוב: המיכל midleft הוא פלקס בעצמו (טור) אבל בלי גבול! */
+        .midleft { 
+            height: 40%; 
+            display: flex; 
+            flex-direction: column;
+            border: none; 
+        }
+        /* הקוביות בתוך midleft */
+        .smallboxmidleft { height: 50%; width: 100%; }
+        
+        .boxmidright { height: 40%; }
+
+        /* שורה 3: גובה 35% */
+        .lastleftbox { height: 35%; }
+        .lastrightbox { height: 35%; }
+
+    </style>
+</head>
+<body>
+    <div class="col-1 leftside"></div>
+    
+    <div class="col-11 rightside">
+        
+        <div class="col-3 smallbox"></div>
+        <div class="col-3 smallbox"></div>
+        <div class="col-3 smallbox"></div>
+        <div class="col-3 smallbox"></div>
+        
+        <div class="col-4 midleft">
+            <div class="col-12 smallboxmidleft"></div>
+            <div class="col-12 smallboxmidleft"></div>
+        </div>
+        <div class="col-8 boxmidright"></div>
+        
+        <div class="col-8 lastleftbox"></div>
+        <div class="col-4 lastrightbox"></div>
+
+    </div>
+</body>
+</html>

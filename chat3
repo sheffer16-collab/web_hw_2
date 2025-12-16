@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>תרגול 5 - Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* CSS משלים לגבהים וגבולות כדי שיראה כמו בתרגיל */
+        html, body { height: 100%; }
+        .container-fluid { height: 100%; padding: 0; }
+        .row { margin: 0; }
+        div[class*="col"] { border: 1px solid red; padding: 0; }
+        
+        /* גבהים מותאמים אישית שאין בבוטסטראפ */
+        .h-40 { height: 40%; }
+        .h-35 { height: 35%; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row h-100">
+        <div class="col-1 h-100"></div>
+
+        <div class="col-11 h-100">
+            
+            <div class="row h-25">
+                <div class="col-3"></div>
+                <div class="col-3"></div>
+                <div class="col-3"></div>
+                <div class="col-3"></div>
+            </div>
+
+            <div class="row h-40">
+                <div class="col-4 p-0">
+                    <div class="h-50 w-100" style="border-bottom: 1px solid red;"></div>
+                    <div class="h-50 w-100"></div>
+                </div>
+                <div class="col-8"></div>
+            </div>
+
+            <div class="row h-35">
+                <div class="col-8"></div>
+                <div class="col-4"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

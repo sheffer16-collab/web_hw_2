@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תרגיל בית 2 - תפריט ראשי</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4; /* רקע אפור בהיר */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* גובה מסך מלא */
+            margin: 0;
+        }
+
+        .menu-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* רווח בין הכפתורים */
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .btn-link {
+            display: inline-block;
+            text-decoration: none;
+            color: #333;
+            background-color: white;
+            border: 2px solid #4a90e2; /* צבע כחול למסגרת */
+            padding: 15px 20px;
+            font-size: 1.5rem;
+            border-radius: 8px; /* פינות עגולות */
+            width: 450px; /* רווח אחיד לכפתורים */
+            max-width: 90vw; /* רספונסיביות למובייל */
+            transition: all 0.3s ease; /* אנימציה חלקה */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* אפקט במעבר עכבר - הופך לכחול מלא */
+        .btn-link:hover {
+            background-color: #4a90e2;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+        <h1>תרגיל בית 2</h1>
+
+        <a href="main.html" class="btn-link">דף CSS PLAIN ידני</a>
+
+        <a href="chat.html" class="btn-link">דף CSS PLAIN שנוצר ע"י COPILOT</a>
+
+        <a href="chat2.html" class="btn-link">דף FLEX שנוצר ע"י COPILOT</a>
+
+        <a href="chat3.html" class="btn-link">דף בוטסטראפ שנוצר ע"י COPILOT</a>
+    </div>
+
+</body>
+</html>

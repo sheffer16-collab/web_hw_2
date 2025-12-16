@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>תרגול 5 - Plain CSS Grid</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        
+        /* הגדרת הגריד הראשי */
+        body {
+            display: grid;
+            grid-template-columns: 8.33% 91.67%; /* יחס של col-1 ו- col-11 */
+            height: 100%;
+        }
+
+        .leftside { background-color: white; border: 1px solid red; }
+        
+        .rightside {
+            display: grid;
+            /* הגדרת הגריד הפנימי: 4 עמודות */
+            grid-template-columns: repeat(12, 1fr); 
+            grid-template-rows: 25% 40% 35%; /* גובה השורות לפי הדרישה */
+            height: 100%;
+        }
+
+        div[class*="box"], div[class*="mid"] { border: 1px solid red; }
+
+        /* שורה ראשונה - 4 קוביות */
+        .smallbox { grid-column: span 3; } /* כל קופסה תופסת 3 עמודות (רבע מ-12) */
+
+        /* שורה שניה */
+        .midleft { 
+            grid-column: span 4; /* שליש רוחב */
+            display: flex; flex-direction: column; /* סידור פנימי של הקוביות הקטנות */
+        }
+        .smallboxmidleft { flex: 1; border: 1px solid red; }
+        
+        .boxmidright { grid-column: span 8; } /* שני שליש רוחב */
+
+        /* שורה שלישית */
+        .lastleftbox { grid-column: span 8; }
+        .lastrightbox { grid-column: span 4; }
+
+    </style>
+</head>
+<body>
+    <div class="leftside"></div>
+    <div class="rightside">
+        <div class="smallbox"></div>
+        <div class="smallbox"></div>
+        <div class="smallbox"></div>
+        <div class="smallbox"></div>
+        <div class="midleft">
+            <div class="smallboxmidleft"></div>
+            <div class="smallboxmidleft"></div>
+        </div>
+        <div class="boxmidright"></div>
+        <div class="lastleftbox"></div>
+        <div class="lastrightbox"></div>
+    </div>
+</body>
+</html>
